@@ -8,7 +8,14 @@
  *    16:10 .webp in /public/projects and set `image: "/projects/x.webp"`.
  */
 
-export type PreviewKind = "meraki" | "terrafusion" | "autoaudit" | "flight" | "stocks";
+export type PreviewKind =
+  | "meraki"
+  | "citytrace"
+  | "terrafusion"
+  | "autoaudit"
+  | "flight"
+  | "stocks"
+  | "redink";
 
 export type Project = {
   slug: string;
@@ -66,7 +73,7 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://arnab-sen.vercel.app",
   location: "Dhaka, Bangladesh",
   timeZone: "Asia/Dhaka",
-  email: "arnab.sen@g.bracu.ac.bd",
+  email: "asarnab170@gmail.com",
   resume: "/resume.pdf",
   status: "Open to SWE roles & freelance builds",
   keywords: [
@@ -98,7 +105,11 @@ export const navLinks: NavLink[] = [
 
 export const socials: Social[] = [
   { label: "GitHub", href: "https://github.com/ArnaB170", handle: "ArnaB170", icon: "github" },
-  { label: "LinkedIn", href: "[ADD_LINK]", icon: "linkedin" },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/arnab-sen-9336a2333/",
+    icon: "linkedin",
+  },
   {
     label: "Codeforces",
     href: "https://codeforces.com/profile/Catacomb170",
@@ -121,7 +132,10 @@ export const projects: Project[] = [
     highlight:
       "Engineered smooth scroll-driven visual pacing, responsive menu experience, and clean editorial typography.",
     stack: ["HTML/CSS", "JavaScript", "Scroll Motion", "UI/UX Branding"],
-    links: { live: "https://meraki170.netlify.app/", github: "https://github.com/ArnaB170" },
+    links: {
+      live: "https://meraki170.netlify.app/",
+      github: "https://github.com/ArnaB170/Meraki-coffee-shop",
+    },
     preview: "meraki",
     caseStudy: {
       role: "Design, brand identity & development",
@@ -138,6 +152,36 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "citytrace",
+    title: "CityTrace",
+    category: "AI Civic-Tech Platform · Team Build",
+    year: "2026",
+    pitch:
+      "AI-assisted civic transparency platform: a clickable 3D district, a permanent record of what was reported versus what was built, and an evidence-bound investigation layer.",
+    highlight:
+      "Gemini calls retry, fall back to a backup model, then to a deterministic rules engine — and every cited record ID is checked so invented sources never reach the user.",
+    stack: ["Next.js", "TypeScript", "Supabase", "Gemini API", "React Three Fiber", "Vitest"],
+    links: {
+      live: "https://citytrace-nine.vercel.app",
+      github: "https://github.com/ArnaB170/Crafty-Thieves",
+    },
+    preview: "citytrace",
+    caseStudy: {
+      role: "Team project — built for the AI Builders Summit",
+      problem:
+        "The same road gets reported broken again and again while project ledgers say the money was spent. The records exist, but they're scattered, so nobody can see where reports, budgets and actual progress fail to reconcile.",
+      architecture: [
+        "Next.js + TypeScript app with an interactive 3D district (React Three Fiber) linked to issue files, project ledgers and a money tracker.",
+        "Citizen reports, status history and evidence persisted in Supabase (Postgres + Storage) so data survives serverless cold starts.",
+        "One Gemini client: retries on overload, then a backup model, then a deterministic rules engine — the UI labels which engine answered.",
+        "Risk scores computed by fixed rules, never by the model; cited record IDs are verified and an AI transparency log records every request.",
+        "English / বাংলা reporting with AI photo pre-assessment, nearby-duplicate detection, and photo metadata stripped in the browser.",
+      ],
+      outcome:
+        "A deployed, working prototype where every figure is computed from one shared dataset and every AI answer is traceable to its sources. Runs on fictional demonstration data.",
+    },
+  },
+  {
     slug: "terrafusion-flameatlas",
     title: "TerraFusion / FlameAtlas",
     category: "NASA Space Apps Challenge 2026",
@@ -149,7 +193,7 @@ export const projects: Project[] = [
     stack: ["Next.js", "TypeScript", "OpenAPI / Swagger", "AI / 3D Visualization"],
     links: {
       live: "https://terrafusion-api-docs.vercel.app/",
-      github: "https://github.com/ArnaB170",
+      github: "https://github.com/ArnaB170/terrafusion-api-docs",
     },
     preview: "terrafusion",
     caseStudy: {
@@ -174,18 +218,18 @@ export const projects: Project[] = [
       "Automated receipt and event billing verification platform built for the BRAC University Computer Club Finance Department.",
     highlight:
       "Implemented multi-key Gemini Vision API rotation to cross-check itemized receipts against institutional OCA formatting and calculation rules.",
-    stack: ["Next.js", "Gemini Vision API", "Node.js", "Render"],
-    links: { live: "[ADD_LIVE_LINK]", github: "https://github.com/ArnaB170" },
+    stack: ["Python", "Gemini Vision API", "JavaScript", "Render"],
+    links: { live: "[ADD_LIVE_LINK]", github: "https://github.com/ArnaB170/auto-audit" },
     preview: "autoaudit",
     caseStudy: {
       role: "Built for the BUCC Finance Department",
       problem:
         "Every event bill and receipt the club submits has to match the university's OCA formatting and arithmetic rules. Checking them line by line was slow, repetitive, and easy to get wrong at the busiest point of event season.",
       architecture: [
-        "Next.js upload interface for receipts and billing documents.",
-        "Node.js service on Render that sends each document to Gemini Vision and extracts itemized line data.",
-        "Rotation across multiple API keys to stay within per-key rate limits during heavy batches.",
-        "Rule checks for OCA formatting and calculations, returning a report that flags only the mismatches.",
+        "Lightweight web front end for uploading receipts and billing documents.",
+        "Python service on Render that sends each document to Gemini Vision and extracts itemized line data.",
+        "Rotation across multiple API keys, a background audit queue, and a backup model when the primary is busy.",
+        "Rule checks for OCA formatting and calculations; every result records which model audited the receipt.",
       ],
       outcome:
         "Turns a manual line-by-line audit into a review of flagged exceptions, so the finance team spends its time on the items that actually need a human decision.",
@@ -228,7 +272,10 @@ export const projects: Project[] = [
     highlight:
       "Powered live price ticks, portfolio tracking, and instant leaderboard sync under concurrent event traffic.",
     stack: ["Next.js", "Firebase", "Tailwind CSS", "Vercel"],
-    links: { live: "[ADD_LIVE_LINK]", github: "https://github.com/ArnaB170" },
+    links: {
+      live: "https://stock-simulator-rouge-phi.vercel.app",
+      github: "https://github.com/ArnaB170/stock-simulator",
+    },
     preview: "stocks",
     caseStudy: {
       role: "Full-stack developer",
@@ -242,6 +289,36 @@ export const projects: Project[] = [
       ],
       outcome:
         "Ran live at the event with concurrent players, keeping prices, portfolios and the leaderboard in sync for everyone in the room.",
+    },
+  },
+  {
+    slug: "red-ink-drift",
+    title: "Red Ink Drift",
+    category: "Browser Arcade Game",
+    year: "2026",
+    pitch:
+      "Arcade survival game where you're a runaway, rocket-powered grading pen circling wrong answers on an endless exam sheet.",
+    highlight:
+      "Zero-dependency vanilla JavaScript on HTML5 Canvas, with every sound synthesized live through the Web Audio API and touch controls tuned for phones.",
+    stack: ["JavaScript", "HTML5 Canvas", "Web Audio API", "Tailwind CSS"],
+    links: {
+      live: "https://arnab170.github.io/Red_Ink_Drift/",
+      github: "https://github.com/ArnaB170/Red_Ink_Drift",
+    },
+    preview: "redink",
+    caseStudy: {
+      role: "Solo — game design & development",
+      problem:
+        "Build an arcade game that's instantly playable on any device — no install, no build step — and feels just as good with a thumb on a phone as with a keyboard.",
+      architecture: [
+        "Single-file vanilla JavaScript game loop rendering to HTML5 Canvas.",
+        "Loop-closure detection: enclosing an answer with your ink trail grades it and dissolves the loop; crossing wet ink without enclosing anything crashes you.",
+        "Hazards with telegraphed behaviour — patrolling erasers, steering-lock white-out puddles, and a coffee-spill event every 60 seconds.",
+        "Procedural notebook paper and fully procedural audio via the Web Audio API — no image or sound assets.",
+        "Responsive touch controls, with the boost button placed bottom-left for left-thumb reach.",
+      ],
+      outcome:
+        "Live on GitHub Pages and playable on desktop, mobile and tablet with no dependencies to install.",
     },
   },
 ];
@@ -262,7 +339,7 @@ export const skillGroups: SkillGroup[] = [
   {
     title: "Backend & Data",
     icon: "backend",
-    items: ["Node.js", "Express", "Firebase", "MySQL / MariaDB", "MongoDB", "REST & OpenAPI"],
+    items: ["Node.js", "Express", "Supabase", "Firebase", "MySQL / MariaDB", "MongoDB", "REST & OpenAPI"],
   },
   {
     title: "AI & Deployment",

@@ -41,7 +41,7 @@ npm run dev
 
 ## 2. Contact form (Web3Forms — no backend)
 
-1. Go to <https://web3forms.com>, enter `arnab.sen@g.bracu.ac.bd`, and the access key arrives by email.
+1. Go to <https://web3forms.com>, enter `asarnab170@gmail.com`, and the access key arrives by email.
 2. Put it in `.env.local`:
    ```
    NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=your-key-here
@@ -93,7 +93,7 @@ vercel --prod
 
 Everything is in `src/data/portfolio.ts`:
 
-- **Links still pending** — `[ADD_LIVE_LINK]` (AutoAudit, Stock Simulator) and `[ADD_LINK]` (LinkedIn). Anything still a placeholder is **hidden automatically**, so there are never broken buttons. Replace the placeholder with a URL and the button appears.
+- **Links still pending** — `[ADD_LIVE_LINK]` (AutoAudit). Anything still a placeholder is **hidden automatically**, so there are never broken buttons. Replace the placeholder with a URL and the button appears.
 - **Real screenshots** — save a 16:10 image (1600×1000 works well) as `public/projects/<name>.webp`, then add `image: "/projects/<name>.webp"` to that project. It replaces the coded preview inside the browser frame.
 - **Featured project** — `featured: true` makes a card span the full grid width (currently Meraki).
 - **Case studies** — each project's `caseStudy` (role, problem, architecture steps, outcome) feeds the slide-over drawer.

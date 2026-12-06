@@ -2,17 +2,21 @@ import Image from "next/image";
 import type { Project } from "@/data/portfolio";
 import { cn, hostname, isRealLink } from "@/lib/utils";
 import { AutoAuditPreview } from "@/components/previews/AutoAuditPreview";
+import { CityTracePreview } from "@/components/previews/CityTracePreview";
 import { FlightPreview } from "@/components/previews/FlightPreview";
 import { MerakiPreview } from "@/components/previews/MerakiPreview";
+import { RedInkPreview } from "@/components/previews/RedInkPreview";
 import { StocksPreview } from "@/components/previews/StocksPreview";
 import { TerraFusionPreview } from "@/components/previews/TerraFusionPreview";
 
 const previews = {
   meraki: MerakiPreview,
+  citytrace: CityTracePreview,
   terrafusion: TerraFusionPreview,
   autoaudit: AutoAuditPreview,
   flight: FlightPreview,
   stocks: StocksPreview,
+  redink: RedInkPreview,
 } as const;
 
 type ProjectPreviewProps = {
