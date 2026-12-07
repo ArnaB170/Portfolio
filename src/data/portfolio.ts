@@ -187,27 +187,27 @@ export const projects: Project[] = [
     category: "NASA Space Apps Challenge 2026",
     year: "2026",
     pitch:
-      "Microgravity combustion AI platform featuring a 3D Thermal Smoke Scanner and Post-Fire Clearance Dashboard.",
+      "Microgravity combustion and spacecraft fire-safety platform featuring 3D Three.js flame & spacecraft simulators, live NASA DONKI space-weather tracking, and AI hazard assessment tools.",
     highlight:
-      "Built and deployed interactive OpenAPI/Swagger API documentation and real-time hazard assessment interfaces.",
-    stack: ["Next.js", "TypeScript", "OpenAPI / Swagger", "AI / 3D Visualization"],
+      "Engineered interactive 3D combustion physics (GLSL flame shaders, 0g cool flames, spacecraft fire & solar EMP simulation) alongside ML risk models, FireGPT retrieval, and OpenAPI docs.",
+    stack: ["Three.js", "Alpine.js", "Tailwind CSS", "NASA DONKI API", "OpenAPI / Swagger"],
     links: {
-      live: "https://terrafusion-api-docs.vercel.app/",
-      github: "https://github.com/ArnaB170/terrafusion-api-docs",
+      live: "https://nasaterra.vercel.app",
+      github: "https://github.com/ArnaB170/TerraFusion",
     },
     preview: "terrafusion",
     caseStudy: {
-      role: "API documentation & hazard interfaces",
+      role: "NASA Space Apps 2026 (Flame in Freefall) — full-stack & 3D build",
       problem:
-        "Fire behaves differently in microgravity — flames and smoke don't rise and spread the way they do on Earth. Crews need tools that make thermal and smoke hazards legible, and a clear signal for when an area is safe again.",
+        "Fire behaves differently in microgravity — flames form 0g blue spheres, hidden cool flames burn invisibly, and solar EMP events threaten spacecraft electronics. Crews and researchers need tools to simulate cabin fire hazards, spot research gaps, and surface NASA open-science data clearly.",
       architecture: [
-        "Next.js + TypeScript front end for the scanner and dashboard interfaces.",
-        "An OpenAPI specification as the single source of truth for the platform's endpoints.",
-        "Interactive Swagger documentation deployed on Vercel, so endpoints can be explored and tried live.",
-        "3D Thermal Smoke Scanner and Post-Fire Clearance Dashboard surfacing hazard assessments in real time.",
+        "Multi-page dashboard in HTML, Tailwind CSS, Alpine.js, GSAP, and Chart.js deployed on Vercel.",
+        "Flame Lab 3D & Spacecraft Simulator in Three.js with custom GLSL flame shaders, O₂/soot drift, infrared cool-flame vision, modular spacecraft fire spread, and solar EMP failover.",
+        "Live NASA DONKI solar flare API integration with offline snapshot fallback, powering Solar Flare Watch and 3D Earth magnetosphere impact views.",
+        "Flammability Material Risk Ranker, Gaussian Process Gravity Gap-Filler, Invisible Flame Radar classifier, FireGPT citation assistant, and interactive OpenAPI/Swagger docs.",
       ],
       outcome:
-        "Delivered within the hackathon window: a deployed, explorable API reference plus working hazard-assessment interfaces that teammates and judges could use directly.",
+        "Delivered for NASA Space Apps Challenge 2026 as a live, interactive web platform combining 3D microgravity fire simulations, live space-weather data, and explorable OpenAPI documentation.",
     },
   },
   {
