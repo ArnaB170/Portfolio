@@ -219,7 +219,10 @@ export const projects: Project[] = [
     highlight:
       "Implemented multi-key Gemini Vision API rotation to cross-check itemized receipts against institutional OCA formatting and calculation rules.",
     stack: ["Python", "Gemini Vision API", "JavaScript", "Render"],
-    links: { live: "[ADD_LIVE_LINK]", github: "https://github.com/ArnaB170/auto-audit" },
+    links: {
+      live: "https://auto-audit-srht.onrender.com",
+      github: "https://github.com/ArnaB170/auto-audit",
+    },
     preview: "autoaudit",
     caseStudy: {
       role: "Built for the BUCC Finance Department",
