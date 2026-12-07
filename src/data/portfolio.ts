@@ -162,8 +162,8 @@ export const projects: Project[] = [
       "Gemini calls retry, fall back to a backup model, then to a deterministic rules engine — and every cited record ID is checked so invented sources never reach the user.",
     stack: ["Next.js", "TypeScript", "Supabase", "Gemini API", "React Three Fiber", "Vitest"],
     links: {
-      live: "https://citytrace-nine.vercel.app",
-      github: "https://github.com/ArnaB170/Crafty-Thieves",
+      live: "https://crafty-thieves.vercel.app/",
+      github: "https://github.com/ArnaB170/Crafty_Thieves170",
     },
     preview: "citytrace",
     caseStudy: {
