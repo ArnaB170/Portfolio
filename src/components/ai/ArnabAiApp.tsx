@@ -334,10 +334,9 @@ export function ArnabAiApp({ initialRepos }: { initialRepos: GitHubRepo[] }) {
                     className="flex flex-col items-center text-center"
                   >
                     <div
-                      className="mb-5 flex size-16 items-center justify-center rounded-2xl border border-line bg-surface/80 p-3 shadow-lg"
+                      className="mb-5 flex size-16 items-center justify-center rounded-2xl border border-line bg-surface/80 p-2.5 shadow-lg"
                       style={{
                         borderColor: `rgba(${activeTheme.accentRgb}, 0.35)`,
-                        color: activeTheme.accent,
                       }}
                     >
                       <ThemeEmblem themeId={themeId} className="size-full" />
@@ -469,10 +468,9 @@ export function ArnabAiApp({ initialRepos }: { initialRepos: GitHubRepo[] }) {
                           className="flex gap-3 sm:gap-4"
                         >
                           <div
-                            className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl border border-line bg-surface p-1.5"
+                            className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-xl border border-line bg-surface p-1"
                             style={{
                               borderColor: `rgba(${activeTheme.accentRgb}, 0.4)`,
-                              color: activeTheme.accent,
                             }}
                           >
                             <ThemeEmblem themeId={themeId} className="size-full" />

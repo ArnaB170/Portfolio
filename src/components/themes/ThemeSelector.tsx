@@ -162,21 +162,23 @@ export function ThemeSelector({ onSelect, activeTheme, onCancel }: ThemeSelector
                   </span>
                 </div>
 
-                {/* Centerpiece minimal emblem */}
+                {/* Centerpiece official logo */}
                 <div className="relative my-5 flex items-center justify-center lg:my-auto">
                   <div
                     aria-hidden
-                    className="absolute size-28 rounded-full blur-2xl transition-opacity duration-500"
+                    className="absolute size-32 rounded-full blur-2xl transition-opacity duration-500"
                     style={{
-                      opacity: highlighted ? 0.32 : 0.06,
+                      opacity: highlighted ? 0.36 : 0.08,
                       background: `radial-gradient(circle, ${theme.accent}, ${theme.secondary})`,
                     }}
                   />
                   <div
-                    className="relative size-16 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 sm:size-20"
-                    style={{
-                      color: highlighted ? theme.accent : "rgba(244,244,245,0.5)",
-                    }}
+                    className={cn(
+                      "relative size-20 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110 sm:size-24",
+                      highlighted
+                        ? "opacity-100 drop-shadow-[0_0_20px_rgba(0,0,0,0.65)]"
+                        : "opacity-90",
+                    )}
                   >
                     <ThemeEmblem themeId={theme.id} className="size-full" />
                   </div>
