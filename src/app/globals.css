@@ -401,16 +401,16 @@ html[data-theme="sasuke"] {
 
 @keyframes char-joy-jump {
   0%, 100% {
-    transform: translate3d(0, 0, 0) scaleX(1.04) scaleY(0.95);
+    transform: translate3d(0, 0, 0) scaleX(1.05) scaleY(0.94);
   }
   28% {
-    transform: translate3d(0, -8px, 0) scaleX(0.95) scaleY(1.06);
+    transform: translate3d(0, -10px, 0) scaleX(0.94) scaleY(1.06);
   }
   52% {
     transform: translate3d(0, -1px, 0) scaleX(1.05) scaleY(0.94);
   }
   76% {
-    transform: translate3d(0, -5px, 0) scaleX(0.97) scaleY(1.04);
+    transform: translate3d(0, -6px, 0) scaleX(0.97) scaleY(1.04);
   }
 }
 
@@ -427,10 +427,10 @@ html[data-theme="sasuke"] {
 
 @keyframes char-idle-bob {
   0%, 100% {
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) rotate(-1.2deg);
   }
   50% {
-    transform: translate3d(0, -1.5px, 0);
+    transform: translate3d(0, -2px, 0) rotate(1.2deg);
   }
 }
 

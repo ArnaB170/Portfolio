@@ -180,7 +180,7 @@ export function Sidebar({
             <span className="font-mono text-[9px] text-ash">{theme.effectName}</span>
           </div>
 
-          <ul className="space-y-1.5">
+          <ul className="space-y-2">
             {filteredFeatured.map((project, idx) => {
               const isSelected = selectedKey === `featured:${project.slug}`;
               const isRowHovered = hoveredSlug === project.slug;
@@ -211,7 +211,7 @@ export function Sidebar({
                           ? `rgba(${theme.accentRgb}, 0.08)`
                           : "rgba(255,255,255,0.025)",
                     }}
-                    className="group relative flex w-full items-center justify-between gap-2 overflow-visible rounded-xl border px-3 py-2.5 text-left transition-all duration-200"
+                    className="group relative flex min-h-[64px] w-full items-center justify-between gap-2 overflow-visible rounded-xl border px-3 py-2 text-left transition-all duration-200"
                   >
                     <div className="relative z-10 min-w-0 flex-1 pl-1.5">
                       <p className="truncate text-[13px] font-medium text-fg">{project.title}</p>
