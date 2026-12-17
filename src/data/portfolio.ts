@@ -23,6 +23,8 @@ export type Project = {
   category: string;
   /** Optional — shown in the card meta row */
   year?: string;
+  /** Matching GitHub repository name (if separate public repo exists) */
+  repoName?: string;
   pitch: string;
   highlight: string;
   stack: string[];
@@ -126,6 +128,7 @@ export const projects: Project[] = [
     title: "Meraki Coffee House",
     category: "Freelance Commercial Build",
     year: "2026",
+    repoName: "Meraki-coffee-shop",
     featured: true,
     pitch:
       "Minimalist, scroll-driven commercial website and brand identity built for a local coffee house.",
@@ -156,6 +159,7 @@ export const projects: Project[] = [
     title: "CityTrace",
     category: "AI Civic-Tech Platform · Team Build",
     year: "2026",
+    repoName: "Crafty_Thieves170",
     pitch:
       "AI-assisted civic transparency platform: a clickable 3D district, a permanent record of what was reported versus what was built, and an evidence-bound investigation layer.",
     highlight:
@@ -186,6 +190,7 @@ export const projects: Project[] = [
     title: "TerraFusion / FlameAtlas",
     category: "NASA Space Apps Challenge 2026",
     year: "2026",
+    repoName: "TerraFusion",
     pitch:
       "Microgravity combustion and spacecraft fire-safety platform featuring 3D Three.js flame & spacecraft simulators, live NASA DONKI space-weather tracking, and AI hazard assessment tools.",
     highlight:
@@ -214,6 +219,7 @@ export const projects: Project[] = [
     slug: "autoaudit",
     title: "AutoAudit",
     category: "AI Finance Automation Tool",
+    repoName: "auto-audit",
     pitch:
       "Automated receipt and event billing verification platform built for the BRAC University Computer Club Finance Department.",
     highlight:
@@ -270,6 +276,7 @@ export const projects: Project[] = [
     slug: "live-stock-market-simulator",
     title: "Live Stock Market Simulator",
     category: "Real-Time Event Web App",
+    repoName: "stock-simulator",
     pitch:
       "Interactive real-time stock trading simulator with a live multi-user leaderboard deployed for a university campus event.",
     highlight:
@@ -299,6 +306,7 @@ export const projects: Project[] = [
     title: "Red Ink Drift",
     category: "Browser Arcade Game",
     year: "2026",
+    repoName: "Red_Ink_Drift",
     pitch:
       "Arcade survival game where you're a runaway, rocket-powered grading pen circling wrong answers on an endless exam sheet.",
     highlight:

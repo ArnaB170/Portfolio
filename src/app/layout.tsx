@@ -22,7 +22,7 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const title = `${site.name} — ${site.role}`;
+const title = `Arnab AI — ${site.name} (${site.role})`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

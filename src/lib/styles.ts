@@ -4,6 +4,7 @@ const focus =
 
 export const ui = {
   btnPrimary: `inline-flex items-center justify-center gap-2 rounded-full bg-white font-medium text-obsidian transition-[background-color,transform] duration-200 hover:bg-zinc-200 active:scale-[0.98] ${focus}`,
+  btnAccent: `inline-flex items-center justify-center gap-2 rounded-full bg-[var(--theme-accent)] font-medium text-[var(--theme-fg-on-accent)] transition-[filter,transform] duration-200 hover:brightness-110 active:scale-[0.98] ${focus}`,
   btnGhost: `inline-flex items-center justify-center gap-2 rounded-full border border-line bg-white/[0.02] font-medium text-fg transition-[border-color,background-color,transform] duration-200 hover:border-line-strong hover:bg-white/[0.05] active:scale-[0.98] ${focus}`,
   btnSm: "h-9 px-4 text-[13px]",
   btnMd: "h-11 px-5 text-sm",

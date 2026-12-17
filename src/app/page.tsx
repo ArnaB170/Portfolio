@@ -1,13 +1,9 @@
-import { About } from "@/components/About";
-import { Contact } from "@/components/Contact";
-import { Experience } from "@/components/Experience";
-import { Footer } from "@/components/Footer";
-import { Hero } from "@/components/Hero";
-import { Navbar } from "@/components/Navbar";
-import { Stack } from "@/components/Stack";
-import { Work } from "@/components/Work";
+import { ArnabAiApp } from "@/components/ai/ArnabAiApp";
 import { site, socials } from "@/data/portfolio";
+import { getGitHubRepos } from "@/lib/github";
 import { isRealLink } from "@/lib/utils";
+
+export const revalidate = 3600;
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -21,23 +17,16 @@ const personJsonLd = {
   sameAs: socials.map((s) => s.href).filter(isRealLink),
 };
 
-export default function Home() {
+export default async function Home() {
+  const repos = await getGitHubRepos();
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
-      <Navbar />
-      <main id="main">
-        <Hero />
-        <Work />
-        <Stack />
-        <Experience />
-        <About />
-        <Contact />
-      </main>
-      <Footer />
+      <ArnabAiApp initialRepos={repos} />
     </>
   );
 }

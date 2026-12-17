@@ -48,19 +48,33 @@ export function SpotlightCard({ children, className }: { children: ReactNode; cl
       {/* Border spotlight — visible only through the 1px gap */}
       <motion.span
         aria-hidden
-        style={{ x: bx, y: by, width: BORDER_GLOW, height: BORDER_GLOW }}
+        style={{
+          x: bx,
+          y: by,
+          width: BORDER_GLOW,
+          height: BORDER_GLOW,
+          background:
+            "radial-gradient(circle, rgba(var(--theme-accent-rgb), 0.55) 0%, rgba(var(--theme-accent-rgb), 0) 65%)",
+        }}
         animate={{ opacity: glowOn ? 1 : 0 }}
         transition={{ duration: 0.35 }}
-        className="pointer-events-none absolute top-0 left-0 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.55)_0%,rgba(255,255,255,0)_65%)]"
+        className="pointer-events-none absolute top-0 left-0 rounded-full"
       />
       <div className="relative h-full overflow-hidden rounded-[15px] bg-surface">
         {/* Faint interior wash */}
         <motion.span
           aria-hidden
-          style={{ x: fx, y: fy, width: FILL_GLOW, height: FILL_GLOW }}
+          style={{
+            x: fx,
+            y: fy,
+            width: FILL_GLOW,
+            height: FILL_GLOW,
+            background:
+              "radial-gradient(circle, rgba(var(--theme-accent-rgb), 0.07) 0%, rgba(var(--theme-accent-rgb), 0) 60%)",
+          }}
           animate={{ opacity: glowOn ? 1 : 0 }}
           transition={{ duration: 0.35 }}
-          className="pointer-events-none absolute top-0 left-0 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.045)_0%,rgba(255,255,255,0)_60%)]"
+          className="pointer-events-none absolute top-0 left-0 rounded-full"
         />
         <div className="relative h-full">{children}</div>
       </div>

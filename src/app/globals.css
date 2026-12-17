@@ -22,6 +22,85 @@
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
+/* ── Theme CSS Variables ─────────────────────────────────────── */
+:root {
+  --theme-accent: #f59e0b;
+  --theme-accent-2: #ea580c;
+  --theme-accent-rgb: 245, 158, 11;
+  --theme-accent-2-rgb: 234, 88, 12;
+  --theme-fg-on-accent: #0b0805;
+}
+
+html[data-theme="naruto"] {
+  --color-obsidian: #0b0805;
+  --color-canvas: #0f0b07;
+  --color-surface: #140f0a;
+  --color-surface-2: #1b140d;
+  --color-line: rgb(245 158 11 / 0.14);
+  --color-line-strong: rgb(245 158 11 / 0.34);
+  --theme-accent: #f59e0b;
+  --theme-accent-2: #ea580c;
+  --theme-accent-rgb: 245, 158, 11;
+  --theme-accent-2-rgb: 234, 88, 12;
+  --theme-fg-on-accent: #0b0805;
+}
+
+html[data-theme="itachi"] {
+  --color-obsidian: #0a0607;
+  --color-canvas: #0f080a;
+  --color-surface: #130b0d;
+  --color-surface-2: #1a0f12;
+  --color-line: rgb(220 38 38 / 0.16);
+  --color-line-strong: rgb(220 38 38 / 0.38);
+  --theme-accent: #dc2626;
+  --theme-accent-2: #f87171;
+  --theme-accent-rgb: 220, 38, 38;
+  --theme-accent-2-rgb: 248, 113, 113;
+  --theme-fg-on-accent: #ffffff;
+}
+
+html[data-theme="zoro"] {
+  --color-obsidian: #060a08;
+  --color-canvas: #080f0b;
+  --color-surface: #0b130f;
+  --color-surface-2: #101b15;
+  --color-line: rgb(16 185 129 / 0.15);
+  --color-line-strong: rgb(16 185 129 / 0.36);
+  --theme-accent: #10b981;
+  --theme-accent-2: #34d399;
+  --theme-accent-rgb: 16, 185, 129;
+  --theme-accent-2-rgb: 52, 211, 153;
+  --theme-fg-on-accent: #060a08;
+}
+
+html[data-theme="lelouch"] {
+  --color-obsidian: #09060c;
+  --color-canvas: #0e0914;
+  --color-surface: #120c17;
+  --color-surface-2: #181020;
+  --color-line: rgb(192 38 211 / 0.16);
+  --color-line-strong: rgb(234 179 8 / 0.38);
+  --theme-accent: #c026d3;
+  --theme-accent-2: #eab308;
+  --theme-accent-rgb: 192, 38, 211;
+  --theme-accent-2-rgb: 234, 179, 8;
+  --theme-fg-on-accent: #ffffff;
+}
+
+html[data-theme="sasuke"] {
+  --color-obsidian: #06070d;
+  --color-canvas: #090b14;
+  --color-surface: #0c0e18;
+  --color-surface-2: #121524;
+  --color-line: rgb(99 102 241 / 0.16);
+  --color-line-strong: rgb(56 189 248 / 0.38);
+  --theme-accent: #6366f1;
+  --theme-accent-2: #38bdf8;
+  --theme-accent-rgb: 99, 102, 241;
+  --theme-accent-2-rgb: 56, 189, 248;
+  --theme-fg-on-accent: #ffffff;
+}
+
 /* ── Base ────────────────────────────────────────────────────── */
 @layer base {
   html {
@@ -34,15 +113,16 @@
   body {
     @apply bg-obsidian font-sans text-body antialiased;
     font-feature-settings: "cv11", "ss01";
+    transition: background-color 0.45s var(--ease-out-expo);
   }
 
   ::selection {
-    background: var(--color-fg);
-    color: var(--color-obsidian);
+    background: var(--theme-accent);
+    color: var(--theme-fg-on-accent);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-fg);
+    outline: 2px solid var(--theme-accent);
     outline-offset: 3px;
   }
 
@@ -51,33 +131,174 @@
   }
 
   ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: var(--color-obsidian);
+    background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1f1f24;
-    border: 2px solid var(--color-obsidian);
+    background: rgb(255 255 255 / 0.12);
+    border: 2px solid transparent;
+    background-clip: content-box;
     border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #2a2a31;
+    background: rgba(var(--theme-accent-rgb), 0.45);
+    border: 2px solid transparent;
+    background-clip: content-box;
   }
 }
 
 /* ── Utilities ───────────────────────────────────────────────── */
 
-/* Ultra-faint architectural grid, faded out with a radial mask */
+/* Ultra-faint architectural grid, tinted to the active theme */
 @utility hero-grid {
   background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+    linear-gradient(to right, rgba(var(--theme-accent-rgb), 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(var(--theme-accent-rgb), 0.065) 1px, transparent 1px);
   background-size: 64px 64px;
   background-position: center top;
-  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 25%, transparent 100%);
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 25%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 25%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 30%, #000 25%, transparent 100%);
+}
+
+/* ── Character Theme Signature Animations ────────────────────── */
+
+@keyframes chakra-flicker {
+  0%, 100% {
+    transform: translateY(0) scaleY(1);
+    opacity: 0.9;
+  }
+  35% {
+    transform: translateY(-1px) scaleY(1.08) scaleX(0.95);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(0.5px) scaleY(0.94) scaleX(1.04);
+    opacity: 0.85;
+  }
+}
+
+@keyframes ember-rise {
+  0% {
+    transform: translate3d(0, 6px, 0) scale(0.8);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(4px, -18px, 0) scale(0.2);
+    opacity: 0;
+  }
+}
+
+@keyframes amaterasu-pulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(220, 38, 38, 0.35), inset 0 0 6px rgba(0, 0, 0, 0.9);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 14px rgba(220, 38, 38, 0.65), inset 0 0 8px rgba(0, 0, 0, 0.95);
+    transform: scale(1.05);
+  }
+}
+
+@keyframes crow-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(3px, -3px, 0) rotate(5deg);
+    opacity: 1;
+  }
+}
+
+@keyframes katana-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-28deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  55% {
+    transform: translateX(260%) skewX(-28deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(260%) skewX(-28deg);
+    opacity: 0;
+  }
+}
+
+@keyframes geass-pulse {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.8;
+    filter: drop-shadow(0 0 4px rgba(192, 38, 211, 0.4));
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+    filter: drop-shadow(0 0 10px rgba(234, 179, 8, 0.65));
+  }
+}
+
+@keyframes chidori-crackle {
+  0%, 100% {
+    opacity: 0.8;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.65));
+  }
+  20% {
+    opacity: 1;
+    transform: translate3d(0.6px, -0.6px, 0) scale(1.06);
+    filter: drop-shadow(0 0 9px rgba(99, 102, 241, 0.9));
+  }
+  40% {
+    opacity: 0.7;
+    transform: translate3d(-0.6px, 0.5px, 0) scale(0.97);
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(0.4px, 0.4px, 0) scale(1.04);
+    filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.9));
+  }
+  80% {
+    opacity: 0.85;
+    transform: translate3d(-0.4px, -0.4px, 0) scale(1);
+  }
+}
+
+.anim-chakra-flicker {
+  animation: chakra-flicker 1.9s ease-in-out infinite;
+}
+
+.anim-ember-rise {
+  animation: ember-rise 2.4s ease-out infinite;
+}
+
+.anim-amaterasu-pulse {
+  animation: amaterasu-pulse 2.2s ease-in-out infinite;
+}
+
+.anim-crow-drift {
+  animation: crow-drift 2.8s ease-in-out infinite;
+}
+
+.anim-katana-sweep {
+  animation: katana-sweep 3.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.anim-geass-pulse {
+  animation: geass-pulse 2.6s ease-in-out infinite;
+}
+
+.anim-chidori-crackle {
+  animation: chidori-crackle 1.3s steps(2, end) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
