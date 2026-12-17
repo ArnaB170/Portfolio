@@ -101,7 +101,7 @@ export function ChatWidgets({
                     className="inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-0.5 font-mono text-[10px] text-fg"
                     style={{ backgroundColor: `rgba(${theme.accentRgb}, 0.1)` }}
                   >
-                    <ProjectThemeEffect themeId={themeId} active />
+                    <ProjectThemeEffect themeId={themeId} variant="badge" active />
                     <span>{theme.effectName}</span>
                   </span>
                 </div>

@@ -47,6 +47,7 @@ export function Sidebar({
   onOpenThemeSelector,
 }: SidebarProps) {
   const [filter, setFilter] = useState("");
+  const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
   const theme = THEMES[themeId];
 
   const featuredRepoNames = useMemo(
@@ -179,9 +180,10 @@ export function Sidebar({
             <span className="font-mono text-[9px] text-ash">{theme.effectName}</span>
           </div>
 
-          <ul className="space-y-1">
-            {filteredFeatured.map((project) => {
+          <ul className="space-y-1.5">
+            {filteredFeatured.map((project, idx) => {
               const isSelected = selectedKey === `featured:${project.slug}`;
+              const isRowHovered = hoveredSlug === project.slug;
               return (
                 <li key={project.slug}>
                   <button
@@ -190,23 +192,40 @@ export function Sidebar({
                       onSelectFeatured(project);
                       onCloseMobile();
                     }}
+                    onMouseEnter={() => setHoveredSlug(project.slug)}
+                    onMouseLeave={() =>
+                      setHoveredSlug((cur) => (cur === project.slug ? null : cur))
+                    }
+                    onFocus={() => setHoveredSlug(project.slug)}
+                    onBlur={() =>
+                      setHoveredSlug((cur) => (cur === project.slug ? null : cur))
+                    }
                     style={{
-                      borderColor: isSelected
-                        ? `rgba(${theme.accentRgb}, 0.55)`
-                        : `rgba(${theme.accentRgb}, 0.16)`,
+                      borderColor:
+                        isSelected || isRowHovered
+                          ? `rgba(${theme.accentRgb}, 0.62)`
+                          : `rgba(${theme.accentRgb}, 0.22)`,
                       backgroundColor: isSelected
-                        ? `rgba(${theme.accentRgb}, 0.12)`
-                        : "rgba(255,255,255,0.02)",
+                        ? `rgba(${theme.accentRgb}, 0.14)`
+                        : isRowHovered
+                          ? `rgba(${theme.accentRgb}, 0.08)`
+                          : "rgba(255,255,255,0.025)",
                     }}
-                    className="group relative flex w-full items-center justify-between gap-2 overflow-hidden rounded-xl border px-3 py-2.5 text-left transition-all duration-200 hover:bg-white/[0.05]"
+                    className="group relative flex w-full items-center justify-between gap-2 overflow-visible rounded-xl border px-3 py-2.5 text-left transition-all duration-200"
                   >
-                    <div className="min-w-0 flex-1 pl-1">
+                    <div className="relative z-10 min-w-0 flex-1 pl-1.5">
                       <p className="truncate text-[13px] font-medium text-fg">{project.title}</p>
                       <p className="truncate font-mono text-[10px] text-ash">
                         {project.repoName || project.category}
                       </p>
                     </div>
-                    <ProjectThemeEffect themeId={themeId} active={isSelected} />
+                    <ProjectThemeEffect
+                      themeId={themeId}
+                      variant="sidebar"
+                      active={isSelected}
+                      isHovered={isRowHovered}
+                      index={idx}
+                    />
                   </button>
                 </li>
               );
